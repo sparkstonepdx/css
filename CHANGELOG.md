@@ -1,5 +1,13 @@
 # @sparkstone/css
 
+## 4.1.0
+
+### Minor Changes
+
+- [#16](https://github.com/sparkstonepdx/css/pull/16) [`8e5e1ed`](https://github.com/sparkstonepdx/css/commit/8e5e1ed773dcf430a4de64aa6631e2795be6c13b) Thanks [@odama626](https://github.com/odama626)! - A full-width header lines up with the page: `.navbar-flush` still runs edge to edge, but its contents now sit over the page content's left and right edges at every width, clear of a notch. The page column is now two tokens, `--page-max` and `--page-pad`, which `.container` reads (same values as before); an app with its own column sets them once. Proposal, see DESIGN-REVIEW.md.
+
+- [#18](https://github.com/sparkstonepdx/css/pull/18) [`3ec5d1b`](https://github.com/sparkstonepdx/css/commit/3ec5d1bfd6a30a7d2e9a774d61a33d7b7bbd1c2b) Thanks [@odama626](https://github.com/odama626)! - `.test-banner`: caution tape across the top of the page for "what you're looking at isn't real" (sample data, test payments), from Lotvot. For @sparkstone/kit's `TestBanner`. Proposal, see DESIGN-REVIEW.md.
+
 ## 4.0.0
 
 ### Major Changes
