@@ -1,5 +1,13 @@
 # Design review
 
+## 4.1 app shell (`_phone.scss`) — not signed off
+
+| Decision | Proposed | Note |
+| --- | --- | --- |
+| `.app-shell` | a `100dvh` grid, rows `minmax(0, 1fr) auto`: the page, then the dock (static); `html` and `body` don't scroll when it's there | build-docs DECISIONS 2026-11-29, from Lessa#4 and Lessa#10 |
+| `.app-scroll` | `overflow-y: auto; overscroll-behavior: contain` | the only thing that scrolls |
+| `.dock` alone | still fixed to the bottom, so apps not on the shell don't change | |
+
 ## 4.1 full-width header margins (`_navbar.scss`, `_layout.scss`) — not signed off
 
 | Decision | Proposed | Note |

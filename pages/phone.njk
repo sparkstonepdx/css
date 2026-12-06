@@ -13,15 +13,25 @@
 {{ m.alpha() }}
 
 {{ m.classes([
-  ["dock", "Fixed to the bottom, with the safe area; content scrolls above it"],
-  ["dock-space", "Room under page content for the dock (reads --dock-h)"],
+  ["app-shell", "The app's layout: the page, then the dock, filling the screen; the document never scrolls"],
+  ["app-scroll", "The page inside .app-shell, the only thing that scrolls"],
+  ["dock", "The dock: the second row of .app-shell, or fixed to the bottom on its own"],
+  ["dock-space", "Room under page content for a fixed dock (reads --dock-h); not needed inside .app-shell"],
   ["bottom-bars", "Short-lived bars, 28px clear of the home gesture"],
   ["tap", "An invisible hit area that reaches --tap (44px) around a small control"],
   ["icon-btn", "A glyph button (×, ≡) at least 44 by 44"]
 ]) }}
 
 <h2>Dock</h2>
-<p>Shown in place here; on a page, <code>.dock</code> is fixed to the bottom.</p>
+<p>
+  Put the page and the dock in <code>.app-shell</code>: the page scrolls inside <code>.app-scroll</code>, the dock is
+  the row under it, and the document itself never scrolls, so nothing can drag the dock and a page always ends above it.
+  Shown in place here.
+</p>
+<pre><code>&lt;div class="app-shell"&gt;
+  &lt;main class="app-scroll"&gt;…&lt;/main&gt;
+  &lt;nav class="dock"&gt;…&lt;/nav&gt;
+&lt;/div&gt;</code></pre>
 {% set classless %}
 <div class="dock" style="position: static">
   <div class="flex" style="gap: var(--space-sm)">

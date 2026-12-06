@@ -1948,6 +1948,24 @@
     backdrop-filter: blur(8px);
     border-top: var(--border-width) solid var(--line);
   }
+  html:has(> body > .app-shell),
+  body:has(> .app-shell) {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  .app-shell {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100dvh;
+  }
+  .app-shell > .dock {
+    position: static;
+  }
+  .app-scroll {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
   .dock-space {
     padding-bottom: calc(var(--dock-h, 0px) + var(--space-xl));
   }
