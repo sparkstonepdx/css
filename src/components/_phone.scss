@@ -13,9 +13,10 @@
     --gesture-clear: calc(var(--safe-bottom) + 28px);
   }
 
-  // A bar fixed to the bottom for what's done most: actions, quick logs, the
-  // main input. Content scrolls above it. Set --dock-h on :root from its
-  // measured height (the kit does) so notices and padding can sit above it.
+  // A bar at the bottom for what's done most: actions, quick logs, the main
+  // input. Inside .app-shell it's the layout's second row; on its own it's
+  // fixed to the bottom, and --dock-h on :root (its height) keeps padding and
+  // bars above it.
   .dock {
     position: fixed;
     inset-inline: 0;
@@ -29,7 +30,34 @@
     border-top: var(--border-width) solid var(--line);
   }
 
-  // Room under page content for a dock.
+  // 4.1 (PROPOSAL): the app's layout, with the dock as its second row (build-docs
+  // DECISIONS 2026-11-29). The page scrolls inside .app-scroll and the document
+  // never does, so nothing can move the dock (a drag that starts on it, iOS's
+  // rubber band) and a page always ends above it, with nothing measured.
+  //   <div class="app-shell"><main class="app-scroll">…</main><nav class="dock">…</nav></div>
+  html:has(> body > .app-shell),
+  body:has(> .app-shell) {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  .app-shell {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100dvh;
+
+    > .dock {
+      position: static;
+    }
+  }
+
+  .app-scroll {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  // Room under page content for a fixed dock. Not needed inside .app-shell.
   .dock-space {
     padding-bottom: calc(var(--dock-h, 0px) + var(--space-xl));
   }

@@ -474,9 +474,13 @@
   </thead>
   <tbody>
     
-      <tr><td><code>dock</code></td><td>Fixed to the bottom, with the safe area; content scrolls above it</td></tr>
+      <tr><td><code>app-shell</code></td><td>The app&#39;s layout: the page, then the dock, filling the screen; the document never scrolls</td></tr>
     
-      <tr><td><code>dock-space</code></td><td>Room under page content for the dock (reads --dock-h)</td></tr>
+      <tr><td><code>app-scroll</code></td><td>The page inside .app-shell, the only thing that scrolls</td></tr>
+    
+      <tr><td><code>dock</code></td><td>The dock: the second row of .app-shell, or fixed to the bottom on its own</td></tr>
+    
+      <tr><td><code>dock-space</code></td><td>Room under page content for a fixed dock (reads --dock-h); not needed inside .app-shell</td></tr>
     
       <tr><td><code>bottom-bars</code></td><td>Short-lived bars, 28px clear of the home gesture</td></tr>
     
@@ -489,7 +493,15 @@
 
 
 <h2>Dock</h2>
-<p>Shown in place here; on a page, <code>.dock</code> is fixed to the bottom.</p>
+<p>
+  Put the page and the dock in <code>.app-shell</code>: the page scrolls inside <code>.app-scroll</code>, the dock is
+  the row under it, and the document itself never scrolls, so nothing can drag the dock and a page always ends above it.
+  Shown in place here.
+</p>
+<pre><code>&lt;div class="app-shell"&gt;
+  &lt;main class="app-scroll"&gt;…&lt;/main&gt;
+  &lt;nav class="dock"&gt;…&lt;/nav&gt;
+&lt;/div&gt;</code></pre>
 
 
 
