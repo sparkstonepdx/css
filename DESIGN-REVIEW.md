@@ -6,7 +6,7 @@ From Lotvot's `TestBanner` (lotvot#10, build-docs #17).
 
 | Decision | Proposed | Note |
 | --- | --- | --- |
-| `.test-banner` | caution tape at -45°, 14px stripes of `--test-banner-a` (amber, `oklch(0.8 0.16 85)`) and `--test-banner-b` (near-black); 44px tall, one line, ellipsis if it doesn't fit | in the page's flow at the top, never fixed |
+| `.test-banner` | caution tape at -45°, 14px stripes of `--test-banner-a` (`--warning` at the scheme's tint lightness: bright amber on light, dimmer amber on dark) and `--test-banner-b` (near-black with the warning's hue); 44px tall, one line, ellipsis if it doesn't fit | in the page's flow at the top, never fixed |
 | Words | 0.875rem bold white with a 3px dark outline, straight on the tape | Adam: no rounded pill behind them |
 
 ## 4.0 (`v4` branch) — not signed off

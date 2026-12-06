@@ -6,6 +6,8 @@
 // in the page's flow so it never covers the dock or a sheet; the words sit
 // straight on the tape, white with a dark outline, no pill behind them.
 // @sparkstone/kit's TestBanner renders it and says more when it's tapped.
+// Dark-mode aware: the amber is the scheme's tint lightness of --warning, so
+// it's bright on a light page and dimmer on a dark one.
 @mixin styles {
   .test-banner {
     display: flex;
@@ -27,8 +29,8 @@
     paint-order: stroke fill;
     background: repeating-linear-gradient(
       -45deg,
-      var(--test-banner-a, oklch(0.8 0.16 85)) 0 14px,
-      var(--test-banner-b, oklch(0.2 0.02 85)) 14px 28px
+      var(--test-banner-a, oklch(from var(--warning) var(--l-tint) c h)) 0 14px,
+      var(--test-banner-b, oklch(from var(--warning) 0.17 0.02 h)) 14px 28px
     );
     cursor: pointer;
   }

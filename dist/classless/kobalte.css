@@ -2176,7 +2176,7 @@
     color: white;
     -webkit-text-stroke: 3px oklch(15% 0 0deg);
     paint-order: stroke fill;
-    background: repeating-linear-gradient(-45deg, var(--test-banner-a, oklch(80% 0.16 85deg)) 0 14px, var(--test-banner-b, oklch(20% 0.02 85deg)) 14px 28px);
+    background: repeating-linear-gradient(-45deg, var(--test-banner-a, oklch(from var(--warning) var(--l-tint) c h)) 0 14px, var(--test-banner-b, oklch(from var(--warning) 0.17 0.02 h)) 14px 28px);
     cursor: pointer;
   }
   .test-banner:focus-visible {
