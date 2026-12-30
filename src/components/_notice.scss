@@ -2,7 +2,7 @@
 
 // ALPHA (4.0 PROPOSAL): notices, the phone's toasts. They open low, just above
 // the dock (or the bottom edge), where the thumb and the eyes already are, and
-// stack upward. A notice about a thing shows that thing in a coin at its start.
+// stack upward. A notice about a thing shows that thing at its start.
 // How long each stays up, and showing one at a time, need JavaScript
 // (@sparkstone/kit's say and sayEach). Every value is listed in DESIGN-REVIEW.md.
 @mixin styles {
@@ -21,16 +21,22 @@
     pointer-events: none;
   }
 
+  // 4.1: the column's full width (max 420px), edged in the accent on a 14%
+  // tint of it, the words at normal weight. A notice is a .retheme boundary, so an app
+  // colours its notices the way it colours anything else: set --primary on
+  // .notice (Wordbag: its gold), or override the rules from its own
+  // stylesheet, which wins over the library's layer.
   .notice {
+    @extend .retheme;
     display: flex;
     align-items: center;
-    gap: var(--space-md);
+    gap: var(--space-sm);
     width: 100%;
     max-width: 420px;
-    padding: var(--space-md) var(--space-lg);
-    border: var(--border-width) solid var(--line);
+    padding: var(--space-sm) var(--space-lg);
+    border: var(--border-width) solid var(--accent);
     border-radius: var(--radius-box, var(--border-radius));
-    background-color: var(--surface);
+    background-color: color-mix(in srgb, var(--accent) 14%, var(--bg));
     color: var(--ink);
     box-shadow: 0 6px 20px oklch(0 0 0 / 0.14);
     pointer-events: auto;
@@ -40,8 +46,9 @@
     }
   }
 
+  // The library's statuses re-theme a notice like anything else: .success,
+  // .warning, .error on it. Deprecated, removed in 5.0: these, the same.
   .notice-error {
-    --neutral: var(--error);
     @extend .error;
   }
 
@@ -53,27 +60,34 @@
     @extend .warning;
   }
 
-  // The thing the notice is about: an icon or picture in a coin.
+  // The thing the notice is about: an icon or picture at text size, in the
+  // accent (Wordbag's poke). A bigger picture keeps its own size.
   .notice-art {
     flex: none;
     display: grid;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 999px;
-    background-color: var(--accent);
-    color: var(--accent-ink);
+    min-width: 1.375rem;
+    min-height: 1.375rem;
+    color: var(--accent);
+
+    > svg {
+      width: 1.375rem;
+      height: 1.375rem;
+    }
   }
 
   .notice-text {
     flex: 1;
     min-width: 0;
 
-    > strong {
+    > strong,
+    > a > strong {
       display: block;
+      font-weight: normal;
     }
 
-    > small {
+    > small,
+    > a > small {
       color: var(--muted);
     }
   }
@@ -82,6 +96,47 @@
     display: flex;
     gap: var(--space-sm);
     flex: none;
+  }
+
+  // ALPHA (4.x PROPOSAL): a notice that's a link ("Your turn in another game ›",
+  // Wordbag's toast-link). The link is on the text and stretched over the whole
+  // notice, so the notice reads as one tap; buttons in it stay on top.
+  .notice-link {
+    position: relative;
+
+    .notice-text a {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+      }
+
+      &:focus-visible {
+        outline: none;
+      }
+    }
+
+    &:has(a:focus-visible) {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .notice-actions {
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  .notice-go {
+    flex: none;
+    font-size: 1.25em;
+    line-height: 1;
+    color: var(--accent-text, var(--accent));
   }
 
   @keyframes sparkstone-rise {
