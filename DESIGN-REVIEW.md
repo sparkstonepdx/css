@@ -8,6 +8,15 @@
 | `.app-scroll` | `overflow-y: auto; overscroll-behavior: contain` | the only thing that scrolls |
 | `.dock` alone | still fixed to the bottom, so apps not on the shell don't change | |
 
+## 4.x test banner (`_test-banner.scss`) — signed off by Adam 2026-12-06
+
+From Lotvot's `TestBanner` (lotvot#10, build-docs #17).
+
+| Decision | Proposed | Note |
+| --- | --- | --- |
+| `.test-banner` | caution tape at -45°, 14px stripes of `--test-banner-a` (`--warning` at the scheme's tint lightness: bright amber on light, dimmer amber on dark) and `--test-banner-b` (near-black with the warning's hue); 44px tall, one line, ellipsis if it doesn't fit | in the page's flow at the top, never fixed |
+| Words | 0.875rem bold white with a 3px dark outline, straight on the tape | Adam: no rounded pill behind them |
+
 ## 4.1 full-width header margins (`_navbar.scss`, `_layout.scss`) — not signed off
 
 | Decision | Proposed | Note |
