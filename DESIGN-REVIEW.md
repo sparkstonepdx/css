@@ -1,6 +1,6 @@
 # Design review
 
-## 4.1 app shell (`_phone.scss`) — not signed off
+## 4.1 app shell (`_phone.scss`) — signed off by Adam 2026-12-30
 
 | Decision | Proposed | Note |
 | --- | --- | --- |

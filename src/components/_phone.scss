@@ -30,7 +30,7 @@
     border-top: var(--border-width) solid var(--line);
   }
 
-  // 4.1 (PROPOSAL): the app's layout, with the dock as its second row (build-docs
+  // 4.1: the app's layout, with the dock as its second row (build-docs
   // DECISIONS 2026-11-29). The page scrolls inside .app-scroll and the document
   // never does, so nothing can move the dock (a drag that starts on it, iOS's
   // rubber band) and a page always ends above it, with nothing measured.
