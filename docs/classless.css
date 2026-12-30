@@ -1963,6 +1963,24 @@
     backdrop-filter: blur(8px);
     border-top: var(--border-width) solid var(--line);
   }
+  html:has(> body > .app-shell),
+  body:has(> .app-shell) {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  .app-shell {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100dvh;
+  }
+  .app-shell > .dock {
+    position: static;
+  }
+  .app-scroll {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
   .dock-space {
     padding-bottom: calc(var(--dock-h, 0px) + var(--space-xl));
   }
@@ -2132,8 +2150,8 @@
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-    width: max-content;
-    max-width: min(420px, 100%);
+    width: 100%;
+    max-width: 420px;
     padding: var(--space-sm) var(--space-lg);
     border: var(--border-width) solid var(--accent);
     border-radius: var(--radius-box, var(--border-radius));
@@ -2146,9 +2164,6 @@
     .notice {
       animation: sparkstone-rise var(--duration-enter) var(--ease-spring);
     }
-  }
-  .notice:has(.notice-actions, .notice-text > small, .notice-text > a > small) {
-    width: 100%;
   }
   .notice-art {
     flex: none;

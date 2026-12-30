@@ -2,7 +2,7 @@
 
 // ALPHA (4.0 PROPOSAL): notices, the phone's toasts. They open low, just above
 // the dock (or the bottom edge), where the thumb and the eyes already are, and
-// stack upward. A notice about a thing shows that thing in a coin at its start.
+// stack upward. A notice about a thing shows that thing at its start.
 // How long each stays up, and showing one at a time, need JavaScript
 // (@sparkstone/kit's say and sayEach). Every value is listed in DESIGN-REVIEW.md.
 @mixin styles {
@@ -21,9 +21,8 @@
     pointer-events: none;
   }
 
-  // 4.1 (PROPOSAL): Wordbag's look, the standard (build-docs DECISIONS
-  // 2026-11-12): as wide as its words, edged in the accent on a 14% tint of
-  // it, the words at normal weight. A notice is a .retheme boundary, so an app
+  // 4.1: the column's full width (max 420px), edged in the accent on a 14%
+  // tint of it, the words at normal weight. A notice is a .retheme boundary, so an app
   // colours its notices the way it colours anything else: set --primary on
   // .notice (Wordbag: its gold), or override the rules from its own
   // stylesheet, which wins over the library's layer.
@@ -32,8 +31,8 @@
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-    width: max-content;
-    max-width: min(420px, 100%);
+    width: 100%;
+    max-width: 420px;
     padding: var(--space-sm) var(--space-lg);
     border: var(--border-width) solid var(--accent);
     border-radius: var(--radius-box, var(--border-radius));
@@ -45,11 +44,6 @@
     @media (prefers-reduced-motion: no-preference) {
       animation: sparkstone-rise var(--duration-enter) var(--ease-spring);
     }
-  }
-
-  // with buttons or a detail line it's a small card: the column's width
-  .notice:has(.notice-actions, .notice-text > small, .notice-text > a > small) {
-    width: 100%;
   }
 
   // The library's statuses re-theme a notice like anything else: .success,

@@ -15,9 +15,17 @@ From Wordbag's `.toast-link` ("Your turn in another game ›", WB#512), for @spa
 | `.notice-link` | the link sits on the text and is stretched over the whole notice; buttons in it stay on top | one tap target, the notice's own size |
 | `.notice-go` | a › at the end, 1.25em, `--accent-text` | Wordbag uses its gold; apps without one get their accent |
 | Focus | the notice gets a 2px `--accent` outline, offset 2px | |
-| `.notice` look | Wordbag's toast, the standard: as wide as its words (max 420px), an accent edge on a 14% tint of it (srgb mix with `--bg`), words at normal weight, `--space-sm` `--space-lg` padding; full width only with buttons or a detail line | 4.0 had every notice full width, bold, on `--surface` with a hairline |
+| `.notice` look | full width (max 420px), an accent edge on a 14% tint of it (srgb mix with `--bg`), words at normal weight, `--space-sm` `--space-lg` padding | signed off by Adam 2026-12-30: Wordbag's colours and weight, but full width; 4.0 was bold, on `--surface` with a hairline |
 | Colour | the accent, as edge and 14% tint; `.notice` is a `.retheme` boundary, so an app sets `--primary` on `.notice` (Wordbag: its gold) or overrides from its own stylesheet; errors re-theme with `.error` | no notice-only tokens |
 | `.notice-art` | the picture at text size (22px) in the edge's colour, not a 2.5rem filled coin | Wordbag's poke icon |
+
+## 4.1 app shell (`_phone.scss`) — signed off by Adam 2026-12-30
+
+| Decision | Proposed | Note |
+| --- | --- | --- |
+| `.app-shell` | a `100dvh` grid, rows `minmax(0, 1fr) auto`: the page, then the dock (static); `html` and `body` don't scroll when it's there | build-docs DECISIONS 2026-11-29, from Lessa#4 and Lessa#10 |
+| `.app-scroll` | `overflow-y: auto; overscroll-behavior: contain` | the only thing that scrolls |
+| `.dock` alone | still fixed to the bottom, so apps not on the shell don't change | |
 
 ## 4.x test banner (`_test-banner.scss`) — signed off by Adam 2026-12-06
 
