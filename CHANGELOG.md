@@ -1,5 +1,21 @@
 # @sparkstone/css
 
+## 4.1.0
+
+### Minor Changes
+
+- [#20](https://github.com/sparkstonepdx/css/pull/20) [`645f24f`](https://github.com/sparkstonepdx/css/commit/645f24f6512c4b80d379c10d7c05e99768377b16) Thanks [@odama626](https://github.com/odama626)! - `.app-shell` and `.app-scroll`: the app's layout with the dock as its second row, so the page scrolls inside `.app-scroll`, the document never does, and nothing has to be measured to keep a page above the dock (build-docs DECISIONS 2026-11-29). `.dock` inside the shell is static; on its own it stays fixed, so apps not on the shell don't change. Proposal, see DESIGN-REVIEW.md.
+
+- [#17](https://github.com/sparkstonepdx/css/pull/17) [`495078f`](https://github.com/sparkstonepdx/css/commit/495078f0ccd0c6f5b021e5ec33f1e4a29df92ebc) Thanks [@odama626](https://github.com/odama626)! - Statuses are the library's general classes: `.success`, `.warning` and `.error` on a badge, alert or notice re-theme it (an error badge or alert still tints its surface). `.badge-success`, `.alert-error`, `.notice-warning` and the rest still work but are deprecated, and go in 5.0.
+
+- [#16](https://github.com/sparkstonepdx/css/pull/16) [`8e5e1ed`](https://github.com/sparkstonepdx/css/commit/8e5e1ed773dcf430a4de64aa6631e2795be6c13b) Thanks [@odama626](https://github.com/odama626)! - A full-width header lines up with the page: `.navbar-flush` still runs edge to edge, but its contents now sit over the page content's left and right edges at every width, clear of a notch. The page column is now two tokens, `--page-max` and `--page-pad`, which `.container` reads (same values as before); an app with its own column sets them once. Proposal, see DESIGN-REVIEW.md.
+
+- [#15](https://github.com/sparkstonepdx/css/pull/15) [`3bf6562`](https://github.com/sparkstonepdx/css/commit/3bf6562cd0c9ce2fda86f150734d90440258cdf7) Thanks [@odama626](https://github.com/odama626)! - Notices that are links: `.notice-link` stretches the link on a notice's text over the whole notice (buttons in it stay on top), and `.notice-go` is the › at its end. For @sparkstone/kit's `Notice` `href`. Proposal, see DESIGN-REVIEW.md.
+
+- [#17](https://github.com/sparkstonepdx/css/pull/17) [`1c0886b`](https://github.com/sparkstonepdx/css/commit/1c0886bd58cb2e0ecc373aa6f633273ab7a2bc58) Thanks [@odama626](https://github.com/odama626)! - Notices have a new look: still full width (up to 420px), now edged in the accent on a 14% tint of it, words at normal weight, the picture at text size. Each notice is a re-theme boundary, so an app colours them by setting `--primary` on `.notice`, or overrides from its own stylesheet.
+
+- [#18](https://github.com/sparkstonepdx/css/pull/18) [`3ec5d1b`](https://github.com/sparkstonepdx/css/commit/3ec5d1bfd6a30a7d2e9a774d61a33d7b7bbd1c2b) Thanks [@odama626](https://github.com/odama626)! - `.test-banner`: caution tape across the top of the page for "what you're looking at isn't real" (sample data, test payments), from Lotvot. For @sparkstone/kit's `TestBanner`. Proposal, see DESIGN-REVIEW.md.
+
 ## 4.0.0
 
 ### Major Changes
