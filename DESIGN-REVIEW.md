@@ -19,6 +19,22 @@ From Wordbag's `.toast-link` ("Your turn in another game ›", WB#512), for @spa
 | Colour | the accent, as edge and 14% tint; `.notice` is a `.retheme` boundary, so an app sets `--primary` on `.notice` (Wordbag: its gold) or overrides from its own stylesheet; errors re-theme with `.error` | no notice-only tokens |
 | `.notice-art` | the picture at text size (22px) in the edge's colour, not a 2.5rem filled coin | Wordbag's poke icon |
 
+## 4.x test banner (`_test-banner.scss`) — signed off by Adam 2026-12-06
+
+From Lotvot's `TestBanner` (lotvot#10, build-docs #17).
+
+| Decision | Proposed | Note |
+| --- | --- | --- |
+| `.test-banner` | caution tape at -45°, 14px stripes of `--test-banner-a` (`--warning` at the scheme's tint lightness: bright amber on light, dimmer amber on dark) and `--test-banner-b` (near-black with the warning's hue); 44px tall, one line, ellipsis if it doesn't fit | in the page's flow at the top, never fixed |
+| Words | 0.875rem bold white with a 3px dark outline, straight on the tape | Adam: no rounded pill behind them |
+
+## 4.1 full-width header margins (`_navbar.scss`, `_layout.scss`) — not signed off
+
+| Decision | Proposed | Note |
+| --- | --- | --- |
+| `--page-max`, `--page-pad` | the page column's width and its least side room, as tokens: 80ch and 1rem under 576px, then 510, 700, 950, 1200, 1450px with no padding | the same values `.container` had; it now reads them |
+| `.navbar-flush` | runs edge to edge; its contents line up with the page's side margins at every width, clear of a notch | before, its contents sat `--padding` from the screen edge, off the content's edges on every width but one |
+
 ## 4.0 (`v4` branch) — not signed off
 
 Why: UIs built on 3.x without a design direction came out lavender with olive links and heavy outlines (the Nook dashboard), and none of the phone apps used the library because it had no dock, sheet, safe areas or tap minimum. These are the changes; every value is a proposal.
