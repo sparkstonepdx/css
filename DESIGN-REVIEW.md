@@ -1,5 +1,11 @@
 # Design review
 
+## 4.x quiet text in dark mode (`src/vars.scss`) — asked for by Adam 2026-12-31
+
+| Decision | Proposed | Note |
+| --- | --- | --- |
+| `--l-muted`, dark | 0.87, from 0.805 | small text needs APCA Lc 75. 0.805 reached 63.6 to 67.4 across ten brand colours; 0.87 reaches 76.0 on fills, 78.7 on cards, 79.8 on the page. With `--neutral: var(--primary)` the lowest is 68.3 |
+
 ## 4.1 statuses are the general classes — not signed off
 
 | Decision | Proposed | Note |
