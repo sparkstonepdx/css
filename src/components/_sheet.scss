@@ -7,6 +7,9 @@
 // corners rounded. Swipe to close, Back to close and snap points need
 // JavaScript (@sparkstone/kit's Sheet); this is the look. Every value is listed
 // in DESIGN-REVIEW.md.
+// Rounder than a card, so it reads as something laid over the page.
+$sheet-radius: 16px;
+
 @mixin styles {
   .sheet-backdrop {
     position: fixed;
@@ -15,7 +18,7 @@
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    background-color: oklch(0 0 0 / 0.35);
+    background-color: oklch(0 0 0 / 0.45);
 
     @media (prefers-reduced-motion: no-preference) {
       animation: sparkstone-fade-in var(--duration-change) ease-out;
@@ -35,8 +38,8 @@
     max-height: 88dvh;
     background-color: var(--surface);
     color: var(--ink);
-    border-radius: var(--radius-box, var(--border-radius)) var(--radius-box, var(--border-radius)) 0 0;
-    box-shadow: var(--box-shadow);
+    border-radius: $sheet-radius $sheet-radius 0 0;
+    box-shadow: 0 -8px 40px oklch(0 0 0 / 0.25);
     // A rule round its top edge, since a shadow doesn't show in dark mode and
     // the sheet is the page's own colour.
     border: var(--border-width) solid var(--line);
@@ -49,7 +52,7 @@
     }
 
     @media (min-width: 700px) {
-      border-radius: var(--radius-box, var(--border-radius));
+      border-radius: $sheet-radius;
       border-bottom: var(--border-width) solid var(--line);
       padding-bottom: 0;
     }
@@ -74,7 +77,7 @@
     align-self: center;
     width: 36px;
     height: 4px;
-    margin-top: var(--space-sm);
+    margin-top: 7px;
     border-radius: 999px;
     background-color: var(--fill-strong);
 
@@ -87,7 +90,12 @@
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-    padding: var(--space-md) var(--space-lg) 0;
+    padding: var(--space-lg) var(--space-lg) 0;
+
+    // The grip above has used some of that room.
+    .sheet-grip + & {
+      padding-top: 5px;
+    }
 
     // The title takes the room, so the close button sits at the end, whatever
     // else is in the header (a grip, an icon).
@@ -95,6 +103,22 @@
       flex: 1;
       margin: 0;
       font-size: var(--text-lg);
+      line-height: 1.1;
+    }
+
+    // The whole target can be tapped, but it's the sign inside that lines up
+    // with the edge of what's below, and it doesn't make the header taller.
+    > .icon-btn {
+      margin-block: calc(var(--space-sm) * -1);
+      padding: 0;
+
+      &:first-child {
+        justify-content: start;
+      }
+
+      &:last-child {
+        justify-content: end;
+      }
     }
   }
 
