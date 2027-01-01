@@ -56,6 +56,7 @@
   --l-line: 0.62;
   --l-tint: 0.695;
   --l-accent-text: 0.46;
+  --c-accent-text: 0.17;
   --icon-chevron: #{map-get-icon(chevron, light)};
   --icon-calendar: #{map-get-icon(calendar, light)};
   --icon-clock: #{map-get-icon(clock, light)};
@@ -72,7 +73,10 @@
   --c-muted: 0.125;
   --l-line: 0.54;
   --l-tint: 0.46;
-  --l-accent-text: 0.695;
+  // Lc 60 on the page, cards and fills (lowest 61.8 across ten brand colours), which
+  // is what bold text needs: set coloured words in bold.
+  --l-accent-text: 0.82;
+  --c-accent-text: 0.13;
   --icon-chevron: #{map-get-icon(chevron, dark)};
   --icon-calendar: #{map-get-icon(calendar, dark)};
   --icon-clock: #{map-get-icon(clock, dark)};
@@ -123,16 +127,22 @@
   // Brand. --edge is for strokes and fills that must stay visible against the
   // page: input borders, focus rings, active underlines.
   --edge: #{tone(--primary-base, var(--l-line), 0.17)};
-  --accent-text: #{tone(--primary-base, var(--l-accent-text), 0.17)};
+  --accent-text: #{tone(--primary-base, var(--l-accent-text), var(--c-accent-text))};
   --accent: #{tone(--primary-base, 0.46, 0.17)};
   --accent-ink: #{tone(--primary-base, 0.99, 0.018)};
-  --link: #{tone(--secondary-base, var(--l-accent-text), 0.17)};
+  --link: #{tone(--secondary-base, var(--l-accent-text), var(--c-accent-text))};
 
   // 4.0 (PROPOSAL): status as text, at the same lightness as --accent-text, so
   // each reads on --bg and --surface in both schemes.
-  --good: #{tone(--success, var(--l-accent-text), 0.17)};
-  --warn: #{tone(--warning, var(--l-accent-text), 0.17)};
-  --bad: #{tone(--error, var(--l-accent-text), 0.17)};
+  --good: #{tone(--success, var(--l-accent-text), var(--c-accent-text))};
+  --warn: #{tone(--warning, var(--l-accent-text), var(--c-accent-text))};
+  --bad: #{tone(--error, var(--l-accent-text), var(--c-accent-text))};
+
+  // Status as a shape, like --edge: dots, bars and borders. For a filled button,
+  // use .success, .warning or .error on it, which gives text that reads on it.
+  --good-edge: #{tone(--success, var(--l-line), 0.17)};
+  --warn-edge: #{tone(--warning, var(--l-line), 0.17)};
+  --bad-edge: #{tone(--error, var(--l-line), 0.17)};
 }
 
 // Registering the derived colours as <color> makes each one resolve to a

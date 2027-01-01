@@ -73,6 +73,11 @@ $text-input: 'input:where(:not([type="checkbox"], [type="radio"], [type="range"]
     @extend .link;
   }
 
+  /* Links in text, not the ones that are part of a component */
+  :where(a:not([class], [role], nav *, :is(h1, h2, h3) *)) {
+    font-weight: 700;
+  }
+
   a,
   a.semantic {
     cursor: pointer;

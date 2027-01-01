@@ -5,4 +5,11 @@
     color: var(--link);
     cursor: pointer;
   }
+
+  // Bold, because the colour alone isn't readable enough at a regular weight in
+  // dark mode. Matched by attribute so the classless build's @extend doesn't make
+  // every menu item, tab and row bold; it has a narrower rule of its own.
+  :where([class~="link"]:not(h1, h2, h3, :is(h1, h2, h3) *)) {
+    font-weight: 700;
+  }
 }
