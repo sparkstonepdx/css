@@ -24,7 +24,7 @@ match on the platform that made them, so run this project inside Playwright's
 Docker image, where fonts and rendering are fixed:
 
 ```bash
-docker run --rm -v "$PWD":/work -w /work mcr.microsoft.com/playwright:v1.56.0-noble \
+docker run --rm -v "$PWD":/work -w /work mcr.microsoft.com/playwright:v1.66.1-noble \
   sh -c "corepack enable && pnpm install --frozen-lockfile && pnpm test:update"
 ```
 
