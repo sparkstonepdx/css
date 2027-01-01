@@ -1,5 +1,11 @@
 # @sparkstone/css
 
+## 4.3.1
+
+### Patch Changes
+
+- [#30](https://github.com/sparkstonepdx/css/pull/30) [`26a6512`](https://github.com/sparkstonepdx/css/commit/26a6512328ef42b15b3d7a57377dcaec4ed1c375) Thanks [@odama626](https://github.com/odama626)! - Classless build: a link used as a button, tab, row, badge, menu item or the current page in `.pagination` has that component's text colour. `<a class="btn">` had text the same colour as the button.
+
 ## 4.3.0
 
 ### Minor Changes
