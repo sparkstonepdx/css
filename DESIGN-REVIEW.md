@@ -1,5 +1,14 @@
 # Design review
 
+## 4.x checkbox, radio and toggle rows (`src/components/_label.scss`) — checkbox rows picked by Adam 2026-12-31
+
+| Decision | Now | Before |
+| --- | --- | --- |
+| A `.label` holding a checkbox, radio or toggle | at least `--tap` (44px) tall, no gap between rows, so 44px from one to the next | 24px tall with 1rem between, 40px from one to the next |
+| Radio cards (`.label.block`) | unchanged | |
+
+Adam picked it from checkbox rows; radios and toggles follow so a mixed form stays even.
+
 ## 4.x the sheet's look (`src/components/_sheet.scss`) — picked by Adam 2026-12-31
 
 Wordbag's sheet, with the outline and grip colour the library already had.

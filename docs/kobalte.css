@@ -786,6 +786,8 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    min-height: var(--tap);
+    margin-bottom: 0;
     cursor: pointer;
   }
   .label:has(> .checkbox, > input:where([type=checkbox]), > .toggle), label:has(> .checkbox, > input:where([type=checkbox]), > .toggle) {
@@ -794,13 +796,15 @@
     cursor: pointer;
     gap: 0.5em;
     transition: border-color var(--duration-change), background var(--duration-change);
-    margin-bottom: 1rem;
+    min-height: var(--tap);
+    margin-bottom: 0;
   }
   .label:has(> .checkbox, > input:where([type=checkbox]), > .toggle) > label, label:has(> .checkbox, > input:where([type=checkbox]), > .toggle) > label {
     margin-bottom: 0;
   }
   .label.block:has(> .radio, > input:where([type=radio])), label.block:has(> .radio, > input:where([type=radio])) {
     padding: 2rem;
+    margin-bottom: 1rem;
     border: var(--border-width) solid var(--line);
     border-radius: var(--radius-box, var(--border-radius));
   }
@@ -1862,6 +1866,7 @@
     display: inline-flex;
     gap: calc(var(--padding) / 4);
     margin: 0;
+    min-height: 0;
   }
   .segmented .segmented-item > input:is([type=radio], .radio, input:where([type=radio])) {
     position: absolute;

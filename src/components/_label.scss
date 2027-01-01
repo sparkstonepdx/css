@@ -19,11 +19,14 @@
     }
 
     // A radio or checkbox in a label sits beside its text. The controls draw
-    // themselves in _checkbox.scss; these rules only lay out the row.
+    // themselves in _checkbox.scss; these rules only lay out the row. Each row
+    // is tall enough to tap, and that height is the space between them.
     &:has(> .radio) {
       display: flex;
       align-items: center;
       gap: 0.5rem;
+      min-height: var(--tap);
+      margin-bottom: 0;
       cursor: pointer;
     }
 
@@ -35,7 +38,8 @@
       transition:
         border-color var(--duration-change),
         background var(--duration-change);
-      margin-bottom: 1rem;
+      min-height: var(--tap);
+      margin-bottom: 0;
 
       // A headless switch nests its own <label> in the row, which the
       // classless build styles as a .label with a bottom margin of its own.
@@ -46,6 +50,7 @@
 
     &.block:has(> .radio) {
       padding: 2rem;
+      margin-bottom: 1rem;
       border: var(--border-width) solid var(--line);
       border-radius: var(--radius-box, var(--border-radius));
 
