@@ -1,5 +1,13 @@
 # @sparkstone/css
 
+## 4.3.0
+
+### Minor Changes
+
+- [#28](https://github.com/sparkstonepdx/css/pull/28) [`36afb3a`](https://github.com/sparkstonepdx/css/commit/36afb3ada9f3e52efdbdd018d491b7a6f17e3592) Thanks [@odama626](https://github.com/odama626)! - Links and coloured words are easier to read in dark mode: `--link`, `--accent-text`, `--good`, `--warn` and `--bad` are lighter, and links in text are bold in both schemes. Set your own coloured words in bold too.
+  
+  These five are for words. If you use them to fill a shape, switch to the new `--good-edge`, `--warn-edge` and `--bad-edge` (or `--edge`) for dots, bars and borders, and to `.success`, `.warning` or `.error` on a filled button. White text on the old ones is harder to read than before in dark mode.
+
 ## 4.2.0
 
 ### Minor Changes
