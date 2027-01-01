@@ -54,6 +54,8 @@
   // --l-line clears 3:1 against the page for any brand colour (lowest measured
   // 3.25 across ten brands); 2.x used 0.695, which fails 1.4.11 at about 2.7.
   --l-line: 0.62;
+  // A little darker than --l-line, which leaves green at 2.97:1.
+  --l-status-edge: 0.6;
   --l-tint: 0.695;
   --l-accent-text: 0.46;
   --c-accent-text: 0.17;
@@ -72,8 +74,9 @@
   --c-fg: 0.018;
   --c-muted: 0.125;
   --l-line: 0.54;
+  --l-status-edge: 0.54;
   --l-tint: 0.46;
-  // Lc 60 on the page, cards and fills (lowest 61.8 across ten brand colours), which
+  // Lc 60 on the page, cards and fills (lowest 61.7 across ten brand colours), which
   // is what bold text needs: set coloured words in bold.
   --l-accent-text: 0.82;
   --c-accent-text: 0.13;
@@ -140,9 +143,9 @@
 
   // Status as a shape, like --edge: dots, bars and borders. For a filled button,
   // use .success, .warning or .error on it, which gives text that reads on it.
-  --good-edge: #{tone(--success, var(--l-line), 0.17)};
-  --warn-edge: #{tone(--warning, var(--l-line), 0.17)};
-  --bad-edge: #{tone(--error, var(--l-line), 0.17)};
+  --good-edge: #{tone(--success, var(--l-status-edge), 0.17)};
+  --warn-edge: #{tone(--warning, var(--l-status-edge), 0.17)};
+  --bad-edge: #{tone(--error, var(--l-status-edge), 0.17)};
 }
 
 // Registering the derived colours as <color> makes each one resolve to a

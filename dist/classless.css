@@ -475,6 +475,7 @@
     --c-fg: 0.055;
     --c-muted: 0.135;
     --l-line: 0.62;
+    --l-status-edge: 0.6;
     --l-tint: 0.695;
     --l-accent-text: 0.46;
     --c-accent-text: 0.17;
@@ -497,6 +498,7 @@
       --c-fg: 0.018;
       --c-muted: 0.125;
       --l-line: 0.54;
+      --l-status-edge: 0.54;
       --l-tint: 0.46;
       --l-accent-text: 0.82;
       --c-accent-text: 0.13;
@@ -538,9 +540,9 @@
     --good: oklch(from var(--success) var(--l-accent-text) calc(min(c, var(--c-accent-text)) * var(--chroma)) h);
     --warn: oklch(from var(--warning) var(--l-accent-text) calc(min(c, var(--c-accent-text)) * var(--chroma)) h);
     --bad: oklch(from var(--error) var(--l-accent-text) calc(min(c, var(--c-accent-text)) * var(--chroma)) h);
-    --good-edge: oklch(from var(--success) var(--l-line) calc(min(c, 0.17) * var(--chroma)) h);
-    --warn-edge: oklch(from var(--warning) var(--l-line) calc(min(c, 0.17) * var(--chroma)) h);
-    --bad-edge: oklch(from var(--error) var(--l-line) calc(min(c, 0.17) * var(--chroma)) h);
+    --good-edge: oklch(from var(--success) var(--l-status-edge) calc(min(c, 0.17) * var(--chroma)) h);
+    --warn-edge: oklch(from var(--warning) var(--l-status-edge) calc(min(c, 0.17) * var(--chroma)) h);
+    --bad-edge: oklch(from var(--error) var(--l-status-edge) calc(min(c, 0.17) * var(--chroma)) h);
     color: var(--ink);
   }
   body {
@@ -561,6 +563,7 @@
     --c-fg: 0.018;
     --c-muted: 0.125;
     --l-line: 0.54;
+    --l-status-edge: 0.54;
     --l-tint: 0.46;
     --l-accent-text: 0.82;
     --c-accent-text: 0.13;
@@ -579,6 +582,7 @@
     --c-fg: 0.055;
     --c-muted: 0.135;
     --l-line: 0.62;
+    --l-status-edge: 0.6;
     --l-tint: 0.695;
     --l-accent-text: 0.46;
     --c-accent-text: 0.17;
