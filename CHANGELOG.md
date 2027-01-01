@@ -1,5 +1,17 @@
 # @sparkstone/css
 
+## 4.2.0
+
+### Minor Changes
+
+- [#25](https://github.com/sparkstonepdx/css/pull/25) [`bd63b4e`](https://github.com/sparkstonepdx/css/commit/bd63b4e0e81cbc4778d0aea2ac4e9234f254f3da) Thanks [@odama626](https://github.com/odama626)! - `.sheet` has a new look: rounder corners (16px, no longer from `--radius-box`), a darker backdrop, a shadow that rises from it, a shorter header, and a close sign that lines up with the content.
+
+- [#26](https://github.com/sparkstonepdx/css/pull/26) [`772f00a`](https://github.com/sparkstonepdx/css/commit/772f00adba691091e3c4b41e5ca063974c147cc9) Thanks [@odama626](https://github.com/odama626)! - A `.label` with a checkbox, radio or toggle in it is 44px tall, so the whole row is easy to tap. The rows sit directly under each other, 4px further apart than before.
+
+### Patch Changes
+
+- [#23](https://github.com/sparkstonepdx/css/pull/23) [`b739d0d`](https://github.com/sparkstonepdx/css/commit/b739d0d455c5a3b7dd9e25c1fd23cd3e8723a7e1) Thanks [@odama626](https://github.com/odama626)! - Quiet text (`--muted`) is lighter in dark mode, so small text is easier to read.
+
 ## 4.1.0
 
 ### Minor Changes
