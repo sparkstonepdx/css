@@ -1,7 +1,7 @@
 import chokidar from 'chokidar';
 import { exec } from 'child_process';
 import { promisify } from 'util';
-import liveServer from 'live-server';
+import { createServer } from 'vite';
 
 const run = promisify(exec);
 
@@ -19,6 +19,17 @@ async function rebuild() {
 
 await rebuild();
 
+// Its own watching is off: a rebuild writes many files, and the page should reload once, when it's done.
+const server = await createServer({
+  configFile: false,
+  root: 'docs',
+  appType: 'mpa',
+  optimizeDeps: { noDiscovery: true },
+  server: { open: true, watch: null },
+});
+await server.listen();
+server.printUrls();
+
 const watcher = chokidar.watch(['src', 'pages', 'templates', 'static', 'build.js'], {
   ignoreInitial: true,
   persistent: true,
@@ -27,11 +38,5 @@ const watcher = chokidar.watch(['src', 'pages', 'templates', 'static', 'build.js
 watcher.on('all', async (event, path) => {
   console.log(`📁 ${event} ${path}`);
   await rebuild();
-});
-
-liveServer.start({
-  root: 'docs',
-  open: true,
-  wait: 100,
-  logLevel: 0,
+  server.ws.send({ type: 'full-reload' });
 });
