@@ -511,12 +511,10 @@
       --icon-clock: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0ibHVjaWRlIGx1Y2lkZS1jbG9jay1pY29uIGx1Y2lkZS1jbG9jayI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiLz48cG9seWxpbmUgcG9pbnRzPSIxMiA2IDEyIDEyIDE2IDE0Ii8+PC9zdmc+");
     }
   }
-  :where(:root, [data-color-scheme], .retheme, .notice, .warning, .notice-warning, .badge-warning, .alert-warning, .success, .notice-success, .badge-success, .alert-success, .error, .notice-error, .badge-error, .alert-error, .text-error, small.error, small.input-error,
-  small.select-error,
-  small.textarea-error, small.text-error, small.alert-error, small.badge-error, small.notice-error, .input-error,
+  :where(:root, [data-color-scheme], .retheme, .notice, .warning, .notice-warning, .badge-warning, .alert-warning, .success, .notice-success, .badge-success, .alert-success, .error, .notice-error, .badge-error, .alert-error, .text-error, .input-error,
   .select-error,
-  .textarea-error, .label > p:has(+ :is(.input, input:where(:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color], [type=submit], [type=reset], [type=button], [type=image])), .select, button[aria-haspopup=listbox], select, .textarea, textarea):is([aria-invalid=true], .input-error, .select-error, .textarea-error)), label > p:has(+ :is(.input, input:where(:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color], [type=submit], [type=reset], [type=button], [type=image])), .select, button[aria-haspopup=listbox], select, .textarea, textarea):is([aria-invalid=true], .input-error, .select-error, .textarea-error)),
-  [aria-invalid=true], .disabled, .menu-disabled, :is([role=menuitem], [role=menuitemcheckbox], [role=menuitemradio], .menu-item, [role=option])[data-disabled], .tab-disabled, [role=tab][data-disabled], .btn-disabled,
+  .textarea-error, :is(.label, label) p:has(+ :is(.input, input:where(:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color], [type=submit], [type=reset], [type=button], [type=image])), .select, button[aria-haspopup=listbox], select, .textarea, textarea):is([aria-invalid=true], .input-error, .select-error, .textarea-error)),
+  [aria-invalid=true], .disabled, .menu-disabled, .tab-disabled, .btn-disabled,
   :disabled,
   [data-disabled],
   [aria-disabled=true], .btn-neutral, *:is(button,
@@ -796,7 +794,7 @@
     display: block;
     margin-top: 0.25rem;
   }
-  .label:has(> .radio, > input:where([type=radio])), label:has(> .radio, > input:where([type=radio])) {
+  .label:has(> :is(.radio, input:where([type=radio]))), label:has(> :is(.radio, input:where([type=radio]))) {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -804,7 +802,7 @@
     margin-bottom: 0;
     cursor: pointer;
   }
-  .label:has(> .checkbox, > input:where([type=checkbox]), > .toggle), label:has(> .checkbox, > input:where([type=checkbox]), > .toggle) {
+  .label:has(> :is(.checkbox, input:where([type=checkbox])), > .toggle), label:has(> :is(.checkbox, input:where([type=checkbox])), > .toggle) {
     display: flex;
     align-items: center;
     cursor: pointer;
@@ -813,16 +811,16 @@
     min-height: var(--tap);
     margin-bottom: 0;
   }
-  .label:has(> .checkbox, > input:where([type=checkbox]), > .toggle) > label, label:has(> .checkbox, > input:where([type=checkbox]), > .toggle) > label {
+  .label:has(> :is(.checkbox, input:where([type=checkbox])), > .toggle) > label, label:has(> :is(.checkbox, input:where([type=checkbox])), > .toggle) > label {
     margin-bottom: 0;
   }
-  .label.block:has(> .radio, > input:where([type=radio])), label.block:has(> .radio, > input:where([type=radio])) {
+  .label.block:has(> :is(.radio, input:where([type=radio]))), label.block:has(> :is(.radio, input:where([type=radio]))) {
     padding: 2rem;
     margin-bottom: 1rem;
     border: var(--border-width) solid var(--line);
     border-radius: var(--radius-box, var(--border-radius));
   }
-  .label.block:has(> .radio, > input:where([type=radio])):has(.radio:checked, input:checked:where([type=radio])), label.block:has(> .radio, > input:where([type=radio])):has(.radio:checked, input:checked:where([type=radio])) {
+  .label.block:has(> :is(.radio, input:where([type=radio]))):has(:checked:is(.radio, input:where([type=radio]))), label.block:has(> :is(.radio, input:where([type=radio]))):has(:checked:is(.radio, input:where([type=radio]))) {
     border-color: var(--edge);
     background-color: var(--fill);
   }
@@ -1005,7 +1003,7 @@
   .section > :where(h2, h3, .eyebrow):first-child {
     margin: 0 0 var(--space-md);
   }
-  .disabled, .menu-disabled, :is([role=menuitem], [role=menuitemcheckbox], [role=menuitemradio], .menu-item, [role=option])[data-disabled], .tab-disabled, [role=tab][data-disabled], .btn-disabled,
+  .disabled, .menu-disabled, :is(.menu-item, :is([role=menuitem], [role=menuitemcheckbox], [role=menuitemradio], .menu-item))[data-disabled], :is([role=menuitem], [role=menuitemcheckbox], [role=menuitemradio], .menu-item, [role=option])[data-disabled], .tab-disabled, [role=tab][data-disabled], .btn-disabled,
   :disabled,
   [data-disabled],
   [aria-disabled=true] {
@@ -1351,7 +1349,7 @@
   .menu-item:hover, :hover:is([role=menuitem], [role=menuitemcheckbox], [role=menuitemradio], .menu-item, [role=option]) {
     background-color: var(--fill);
   }
-  .menu-active, :is([role=menuitem], [role=menuitemcheckbox], [role=menuitemradio], .menu-item, [role=option]):is([data-highlighted], [data-expanded]),
+  .menu-active, :is(.menu-item, :is([role=menuitem], [role=menuitemcheckbox], [role=menuitemradio], .menu-item)):is([data-highlighted], [data-expanded]), :is([role=menuitem], [role=menuitemcheckbox], [role=menuitemradio], .menu-item, [role=option]):is([data-highlighted], [data-expanded]),
   .menu-item:is(:focus, [data-highlighted]),
   :is(:focus, [data-highlighted]):is([role=menuitem], [role=menuitemcheckbox], [role=menuitemradio], .menu-item, [role=option]) {
     background-color: var(--fill);
@@ -1372,7 +1370,7 @@
     border-radius: 999px;
     background-color: var(--edge);
   }
-  .menu-disabled, :is([role=menuitem], [role=menuitemcheckbox], [role=menuitemradio], .menu-item, [role=option])[data-disabled] {
+  .menu-disabled, :is(.menu-item, :is([role=menuitem], [role=menuitemcheckbox], [role=menuitemradio], .menu-item))[data-disabled], :is([role=menuitem], [role=menuitemcheckbox], [role=menuitemradio], .menu-item, [role=option])[data-disabled] {
     color: var(--faint);
     pointer-events: none;
   }
@@ -1882,7 +1880,7 @@
     margin: 0;
     min-height: 0;
   }
-  .segmented .segmented-item > input:is([type=radio], .radio, input:where([type=radio])) {
+  .segmented .segmented-item > input:is([type=radio], .radio) {
     position: absolute;
     inset: 0;
     width: auto;
@@ -1938,7 +1936,7 @@
   .field-row > :where(.input, input:where(:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color], [type=submit], [type=reset], [type=button], [type=image])), .select, button[aria-haspopup=listbox], select, .color-input, input:where([type=color]), .file-input, input:where([type=file])) {
     flex: 1;
   }
-  :where(.flex, .field-row, .page-head, .page-actions, .card-actions, .sheet-footer, .notice-actions, .dock) > .label, :where(.flex, .field-row, .page-head, .page-actions, .card-actions, .sheet-footer, .notice-actions, .dock) > label {
+  :where(.flex, .field-row, .page-head, .page-actions, .card-actions, article > footer, article > form > footer, .sheet-footer, .notice-actions, .dock) > .label, :where(.flex, .field-row, .page-head, .page-actions, .card-actions, article > footer, article > form > footer, .sheet-footer, .notice-actions, .dock) > label {
     margin-bottom: 0;
   }
   @media only screen and (max-width: 600px) {
