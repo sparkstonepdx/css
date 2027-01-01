@@ -1,5 +1,16 @@
 # Design review
 
+## 4.x links and coloured words (`src/vars.scss`, `src/components/_link.scss`) — picked by Adam 2026-12-31
+
+| Decision | Now | Before |
+| --- | --- | --- |
+| `--link`, `--accent-text`, `--good`, `--warn`, `--bad`, dark | lightness 0.82, chroma up to 0.13: APCA Lc 61.7 at the lowest across ten brand colours | 0.695, up to 0.17: Lc 42.2 |
+| The same, light | unchanged | |
+| Links in text | bold, in both schemes | regular |
+| `--good-edge`, `--warn-edge`, `--bad-edge` | new: status as dots, bars and borders, at 3:1 or better. Lightness 0.6 in light and 0.54 in dark | |
+
+Bold text needs Lc 60, regular text 75. Reaching 75 turned every colour pastel, so coloured words are bold instead.
+
 ## 4.x checkbox, radio and toggle rows (`src/components/_label.scss`) — checkbox rows picked by Adam 2026-12-31
 
 | Decision | Now | Before |
