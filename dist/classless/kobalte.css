@@ -619,7 +619,7 @@
   body *::selection {
     background-color: color-mix(in oklch, var(--fill-strong), transparent 50%);
   }
-  .link, a:not([role=button]):not(.semantic) {
+  .link, a:where(:not([role=button], .semantic)) {
     color: var(--link);
     cursor: pointer;
   }
@@ -2299,6 +2299,8 @@
   }
   /* Form controls */
   /* Text */
+  /* No heavier than a plain "a", so a link used as a button, tab or row takes that
+     component's colour */
   /* Links in text, not the ones that are part of a component */
   :where(a:not([class], [role], nav *, :is(h1, h2, h3) *)) {
     font-weight: 700;

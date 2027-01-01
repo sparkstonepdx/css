@@ -69,7 +69,9 @@ $text-input: 'input:where(:not([type="checkbox"], [type="radio"], [type="range"]
   }
 
   /* Text */
-  a:not([role="button"]):not(.semantic) {
+  /* No heavier than a plain "a", so a link used as a button, tab or row takes that
+     component's colour */
+  a:where(:not([role="button"], .semantic)) {
     @extend .link;
   }
 
