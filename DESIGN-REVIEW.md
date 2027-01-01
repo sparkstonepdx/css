@@ -1,5 +1,18 @@
 # Design review
 
+## 4.x the sheet's look (`src/components/_sheet.scss`) — picked by Adam 2026-12-31
+
+Wordbag's sheet, with the outline and grip colour the library already had.
+
+| Decision | Now | Before |
+| --- | --- | --- |
+| Corners | 16px, whatever the theme's `--radius-box` is | `--radius-box` (10px) |
+| Backdrop | black at 45% | 35% |
+| Shadow | `0 -8px 40px`, black at 25% | `--box-shadow` |
+| Header | 16px above the title, line height 1.1; the close sign lines up with the content's edge and its 44px target doesn't make the header taller | 12px above, the sign centred in its target |
+| Grip | 7px from the top | 8px |
+| Outline, grip colour | unchanged | |
+
 ## 4.x quiet text in dark mode (`src/vars.scss`) — asked for by Adam 2026-12-31
 
 | Decision | Proposed | Note |
